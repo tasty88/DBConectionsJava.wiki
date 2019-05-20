@@ -15,7 +15,7 @@ The method to return a conection. Keep in mind that it can throw some exceptions
         if (conection == null) {
             try {
                 Class.forName("com.mysql.jdbc.Driver").newInstance();
-                conn = DriverManager.getConnection(url, login, password);
+                conection = DriverManager.getConnection(url, login, password);
             } catch (ClassNotFoundException e) {
                 System.out.println(e);
             } catch (SQLException e) {
