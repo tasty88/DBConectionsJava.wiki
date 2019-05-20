@@ -5,7 +5,7 @@ We define the credentials
 
 `     private static String login = "root";`
      `private static String password = "pass";`
-     `private static String url = "jdbc:mysql://localhost:3306/**dbname**?serverTimezone=UTC";`
+     `private static String url = "jdbc:mysql://localhost:3306/dbname?serverTimezone=UTC";`
      `private static Connection conection = null;`
 
 
