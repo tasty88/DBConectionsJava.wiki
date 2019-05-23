@@ -61,9 +61,11 @@ And different execute method:
 ### DELETE
 
     public void delete(ObjectEntity entity) {
+        String sql = "DELETE FROM entities where PK=?" + entity.getPK();
         try {
-            Statement stmt = Persistance.createConnection().createStatement();
-            stmt.executeUpdate("DELETE FROM entities where PK=" + entity.getPK());
+            PreparedStatement stmt = Persistance.createConnection().prepareStatement(sql);
+            stmt.setString(1, entity.getPK());
+            stmt.executeUpdate();
         } catch (SQLException e) {
             System.out.println(e);
         } finally {
