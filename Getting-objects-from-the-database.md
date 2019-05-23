@@ -20,3 +20,25 @@
         }
         return o;       
     }
+
+
+    public void create(ObjectEntity entity) {
+        String sql = "insert into entities(attribute1,attribute2,attribute3) values (?,?,?,?)";
+        try {
+            PreparedStatement stm = Persistance.createConnection().prepareStatement(sql);
+            String attribute1 = entity.getAttribute1();
+            String attribute2 = entity.getAttribute2();
+            String attribute3 = entity.getAttribute3();
+
+            stm.setString(1, attribute1);
+            stm.setString(2, attribute2);
+            stm.setString(3, attribute3);
+
+            stm.execute();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            Persistance.closeConnection();
+        }
+    }
